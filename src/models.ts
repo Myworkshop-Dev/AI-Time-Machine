@@ -9,3 +9,16 @@ export interface ModelInfo {
   dtype: 'q4' | 'q8' | 'fp32' | 'fp16' | 'q4f16'
   color: string // Tailwind classes for the era color
 }
+
+export const MODELS: ModelInfo[] = [
+  {
+    id: 'gpt2',
+    year: '2019',
+    name: 'GPT-2',
+    company: 'OpenAI',
+    size: '124M',
+    hfId: 'Xenova/gpt2',
+    dtype: 'q4',
+    color: 'bg-stone-100 border-stone-400 text-stone-800',
+  },
+]
