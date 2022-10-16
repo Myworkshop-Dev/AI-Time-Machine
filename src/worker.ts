@@ -18,4 +18,22 @@ const post = (msg: WorkerResponse) => self.postMessage(msg)
 let generator: any = null
 
 async function load(hfId: string, dtype: string) {
+  // WebGPU when available, otherwise (or if it fails) WASM.
+  const devices = 'gpu' in navigator ? ['webgpu', 'wasm'] : ['wasm']
+  let lastError: unknown
+  for (const device of devices) {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      generator = await (pipeline as any)('text-generation', hfId, {
+        dtype,
+        device,
+        progress_callback,
+      })
+      post({ type: 'ready', device })
+      return
+    } catch (e) {
+      lastError = e
+    }
+  }
+  throw lastError
 }
