@@ -13,3 +13,9 @@ export type WorkerResponse =
   | { type: 'error'; message: string }
 
 const post = (msg: WorkerResponse) => self.postMessage(msg)
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let generator: any = null
+
+async function load(hfId: string, dtype: string) {
+}
