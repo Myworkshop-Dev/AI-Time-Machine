@@ -18,6 +18,21 @@ const post = (msg: WorkerResponse) => self.postMessage(msg)
 let generator: any = null
 
 async function load(hfId: string, dtype: string) {
+  // Track bytes per file so the bar shows overall progress.
+  const files = new Map<string, { loaded: number; total: number }>()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const progress_callback = (p: any) => {
+    if (p.status !== 'progress' || !p.total) return
+    files.set(p.file, { loaded: p.loaded, total: p.total })
+    let loaded = 0
+    let total = 0
+    for (const f of files.values()) {
+      loaded += f.loaded
+      total += f.total
+    }
+    post({ type: 'progress', percent: Math.round((loaded / total) * 100) })
+  }
+
   // WebGPU when available, otherwise (or if it fails) WASM.
   const devices = 'gpu' in navigator ? ['webgpu', 'wasm'] : ['wasm']
   let lastError: unknown
