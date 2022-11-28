@@ -52,3 +52,11 @@ async function load(hfId: string, dtype: string) {
   }
   throw lastError
 }
+
+async function generate(prompt: string, maxNewTokens: number, temperature: number) {
+  const streamer = new TextStreamer(generator.tokenizer, {
+    skip_prompt: true,
+    skip_special_tokens: true,
+    callback_function: (text: string) => post({ type: 'token', text }),
+  })
+}
