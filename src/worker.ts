@@ -59,4 +59,12 @@ async function generate(prompt: string, maxNewTokens: number, temperature: numbe
     skip_special_tokens: true,
     callback_function: (text: string) => post({ type: 'token', text }),
   })
+  const start = performance.now()
+  await generator(prompt, {
+    max_new_tokens: maxNewTokens,
+    temperature,
+    do_sample: temperature > 0,
+    streamer,
+  })
+  post({ type: 'done', ms: performance.now() - start })
 }
