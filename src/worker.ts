@@ -68,3 +68,13 @@ async function generate(prompt: string, maxNewTokens: number, temperature: numbe
   })
   post({ type: 'done', ms: performance.now() - start })
 }
+
+self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
+  const msg = e.data
+  try {
+    if (msg.type === 'load') await load(msg.hfId, msg.dtype)
+    else await generate(msg.prompt, msg.maxNewTokens, msg.temperature)
+  } catch (err) {
+    post({ type: 'error', message: err instanceof Error ? err.message : String(err) })
+  }
+}
