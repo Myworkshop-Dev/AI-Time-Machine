@@ -22,3 +22,10 @@ const initial: ModelState = {
   error: null,
 }
 
+interface Slot {
+  worker: Worker
+  loaded: boolean
+  // Resolves when the current load/generate step finishes.
+  waiter: { resolve: () => void; reject: (e: Error) => void } | null
+}
+
