@@ -29,3 +29,12 @@ interface Slot {
   waiter: { resolve: () => void; reject: (e: Error) => void } | null
 }
 
+export function useModels(models: ModelInfo[]) {
+  const [states, setStates] = useState<Record<string, ModelState>>(() =>
+    Object.fromEntries(models.map((m) => [m.id, initial])),
+  )
+  const [busy, setBusy] = useState(false)
+  const slots = useRef(new Map<string, Slot>())
+
+  return { states, busy, loadAll, generateAll }
+}
