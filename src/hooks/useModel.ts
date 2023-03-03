@@ -44,6 +44,12 @@ export function useModels(models: ModelInfo[]) {
     }
   }, [])
 
+  const patch = useCallback(
+    (id: string, fn: (s: ModelState) => Partial<ModelState>) =>
+      setStates((all) => ({ ...all, [id]: { ...all[id], ...fn(all[id]) } })),
+    [],
+  )
+
 
   return { states, busy, loadAll, generateAll }
 }
