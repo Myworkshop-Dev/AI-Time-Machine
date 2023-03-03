@@ -50,6 +50,22 @@ export function useModels(models: ModelInfo[]) {
     [],
   )
 
+  const send = useCallback(
+    (id: string, msg: WorkerRequest) =>
+      new Promise<void>((resolve, reject) => {
+        let slot = slots.current.get(id)
+        if (!slot) {
+          const worker = new Worker(new URL('../worker.ts', import.meta.url), { type: 'module' })
+          const s: Slot = { worker, loaded: false, waiter: null }
+          slots.current.set(id, s)
+          slot = s
+        }
+        slot.waiter = { resolve, reject }
+        slot.worker.postMessage(msg)
+      }),
+    [patch],
+  )
+
 
   return { states, busy, loadAll, generateAll }
 }
