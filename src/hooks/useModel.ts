@@ -36,5 +36,14 @@ export function useModels(models: ModelInfo[]) {
   const [busy, setBusy] = useState(false)
   const slots = useRef(new Map<string, Slot>())
 
+  useEffect(() => {
+    const map = slots.current
+    return () => {
+      map.forEach((s) => s.worker.terminate())
+      map.clear()
+    }
+  }, [])
+
+
   return { states, busy, loadAll, generateAll }
 }
