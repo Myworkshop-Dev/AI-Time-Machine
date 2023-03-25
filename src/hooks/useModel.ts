@@ -57,6 +57,11 @@ export function useModels(models: ModelInfo[]) {
         if (!slot) {
           const worker = new Worker(new URL('../worker.ts', import.meta.url), { type: 'module' })
           const s: Slot = { worker, loaded: false, waiter: null }
+          const fail = (message: string) => {
+            patch(id, () => ({ status: 'error', error: message }))
+            s.waiter?.reject(new Error(message))
+          }
+          worker.onerror = (e) => fail(e.message || 'Worker crashed')
           slots.current.set(id, s)
           slot = s
         }
