@@ -61,6 +61,16 @@ export function useModels(models: ModelInfo[]) {
             patch(id, () => ({ status: 'error', error: message }))
             s.waiter?.reject(new Error(message))
           }
+          worker.onmessage = (e: MessageEvent<WorkerResponse>) => {
+            const m = e.data
+            if (m.type === 'progress') patch(id, () => ({ progress: m.percent }))
+            else if (m.type === 'token') patch(id, (st) => ({ output: st.output + m.text }))
+            else if (m.type === 'ready') {
+              s.loaded = true
+              patch(id, () => ({ status: 'ready', progress: 100, device: m.device }))
+              s.waiter?.resolve()
+            } else fail(m.message)
+          }
           worker.onerror = (e) => fail(e.message || 'Worker crashed')
           slots.current.set(id, s)
           slot = s
