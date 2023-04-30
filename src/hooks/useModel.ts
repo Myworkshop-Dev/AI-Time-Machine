@@ -69,6 +69,9 @@ export function useModels(models: ModelInfo[]) {
               s.loaded = true
               patch(id, () => ({ status: 'ready', progress: 100, device: m.device }))
               s.waiter?.resolve()
+            } else if (m.type === 'done') {
+              patch(id, () => ({ status: 'done', ms: m.ms }))
+              s.waiter?.resolve()
             } else fail(m.message)
           }
           worker.onerror = (e) => fail(e.message || 'Worker crashed')
