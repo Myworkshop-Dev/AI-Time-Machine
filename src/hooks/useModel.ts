@@ -93,6 +93,21 @@ export function useModels(models: ModelInfo[]) {
     [patch, send],
   )
 
+  const forEachModel = useCallback(
+    async (step: (m: ModelInfo) => Promise<void>) => {
+      setBusy(true)
+      for (const m of models) {
+        try {
+          await step(m)
+        } catch {
+          // Error is already shown on that model's card.
+        }
+      }
+      setBusy(false)
+    },
+    [models],
+  )
+
 
   return { states, busy, loadAll, generateAll }
 }
