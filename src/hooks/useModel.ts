@@ -84,6 +84,15 @@ export function useModels(models: ModelInfo[]) {
     [patch],
   )
 
+  const loadOne = useCallback(
+    async (m: ModelInfo) => {
+      if (slots.current.get(m.id)?.loaded) return
+      patch(m.id, () => ({ status: 'loading', error: null }))
+      await send(m.id, { type: 'load', hfId: m.hfId, dtype: m.dtype })
+    },
+    [patch, send],
+  )
+
 
   return { states, busy, loadAll, generateAll }
 }
