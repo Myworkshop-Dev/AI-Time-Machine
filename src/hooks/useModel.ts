@@ -108,6 +108,8 @@ export function useModels(models: ModelInfo[]) {
     [models],
   )
 
+  const loadAll = useCallback(() => forEachModel(loadOne), [forEachModel, loadOne])
+
 
   return { states, busy, loadAll, generateAll }
 }
