@@ -110,6 +110,18 @@ export function useModels(models: ModelInfo[]) {
 
   const loadAll = useCallback(() => forEachModel(loadOne), [forEachModel, loadOne])
 
+  const generateAll = useCallback(
+    (prompt: string, maxNewTokens: number, temperature: number) => {
+      // Clear old answers on every card first.
+      for (const m of models) patch(m.id, () => ({ output: '', ms: null }))
+      return forEachModel(async (m) => {
+        await loadOne(m)
+        patch(m.id, () => ({ status: 'generating', output: '', ms: null, error: null }))
+        await send(m.id, { type: 'generate', prompt, maxNewTokens, temperature })
+      })
+    },
+    [models, patch, forEachModel, loadOne, send],
+  )
 
   return { states, busy, loadAll, generateAll }
 }
