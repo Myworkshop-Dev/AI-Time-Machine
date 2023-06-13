@@ -29,6 +29,7 @@ interface Slot {
   waiter: { resolve: () => void; reject: (e: Error) => void } | null
 }
 
+// One worker per model. Models run one after another to save memory/CPU.
 export function useModels(models: ModelInfo[]) {
   const [states, setStates] = useState<Record<string, ModelState>>(() =>
     Object.fromEntries(models.map((m) => [m.id, initial])),
@@ -93,6 +94,7 @@ export function useModels(models: ModelInfo[]) {
     [patch, send],
   )
 
+  // Runs `step` for each model in order; one failure does not stop the rest.
   const forEachModel = useCallback(
     async (step: (m: ModelInfo) => Promise<void>) => {
       setBusy(true)
