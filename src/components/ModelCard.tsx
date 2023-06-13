@@ -16,6 +16,9 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
     <div className={`flex flex-col rounded-2xl border-2 p-5 shadow-sm ${model.color}`}>
       <div className={`font-black ${big ? 'text-7xl' : 'text-5xl'}`}>{model.year}</div>
       <div className={`mt-1 font-bold ${big ? 'text-3xl' : 'text-xl'}`}>{model.name}</div>
+      <div className={`opacity-70 ${big ? 'text-lg' : 'text-sm'}`}>
+        {model.company} · {model.size} parameters
+      </div>
     </div>
   )
 }
