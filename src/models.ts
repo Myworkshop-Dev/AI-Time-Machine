@@ -21,4 +21,14 @@ export const MODELS: ModelInfo[] = [
     dtype: 'q4',
     color: 'bg-stone-100 border-stone-400 text-stone-800',
   },
+  {
+    id: 'opt',
+    year: '2022',
+    name: 'OPT-125M',
+    company: 'Meta',
+    size: '125M',
+    hfId: 'Xenova/opt-125m',
+    dtype: 'q4',
+    color: 'bg-amber-100 border-amber-400 text-amber-900',
+  },
 ]
