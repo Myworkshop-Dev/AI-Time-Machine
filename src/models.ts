@@ -32,3 +32,5 @@ export const MODELS: ModelInfo[] = [
     color: 'bg-amber-100 border-amber-400 text-amber-900',
   },
 ]
+
+export const DEFAULT_SETTINGS = { maxNewTokens: 40, temperature: 0.7 }
