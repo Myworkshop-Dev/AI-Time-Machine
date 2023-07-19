@@ -37,6 +37,13 @@ export default function App() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
+          <button
+            type="submit"
+            disabled={busy || !input.trim()}
+            className="rounded-xl bg-indigo-600 px-6 py-3 text-xl font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+          >
+            Go back in time ▶
+          </button>
         </form>
 
 
