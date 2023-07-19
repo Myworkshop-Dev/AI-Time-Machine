@@ -5,8 +5,17 @@ import ModelCard from './components/ModelCard'
 
 
 export default function App() {
+  const [input, setInput] = useState('')
   const [sentPrompt, setSentPrompt] = useState('')
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS)
   const { states, busy, loadAll, generateAll } = useModels(MODELS)
+
+  const go = (text = input) => {
+    const prompt = text.trim()
+    if (!prompt || busy) return
+    setSentPrompt(prompt)
+    generateAll(prompt, settings.maxNewTokens, settings.temperature)
+  }
 
   return (
     <div className="min-h-screen bg-sky-50 text-slate-900">
@@ -15,6 +24,21 @@ export default function App() {
       </header>
 
       <main className={`mx-auto p-4 sm:p-6 ${presenting ? '' : 'max-w-7xl'}`}>
+        <form
+          className="flex flex-col gap-3 sm:flex-row"
+          onSubmit={(e) => {
+            e.preventDefault()
+            go()
+          }}
+        >
+          <input
+            className="flex-1 rounded-xl border-2 border-indigo-300 bg-white px-4 py-3 text-xl outline-none focus:border-indigo-600"
+            placeholder="Type the start of a sentence..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+          />
+        </form>
+
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {MODELS.map((m) => (
