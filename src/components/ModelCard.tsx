@@ -19,6 +19,12 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
       <div className={`opacity-70 ${big ? 'text-lg' : 'text-sm'}`}>
         {model.company} · {model.size} parameters
       </div>
+
+      <div
+        className={`mt-4 min-h-32 flex-1 leading-relaxed whitespace-pre-wrap ${big ? 'text-3xl' : 'text-lg'}`}
+      >
+        {status === 'idle' && <span className="opacity-50">Waiting for a sentence…</span>}
+      </div>
     </div>
   )
 }
