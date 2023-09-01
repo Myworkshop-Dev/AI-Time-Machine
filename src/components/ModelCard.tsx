@@ -24,6 +24,20 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
         className={`mt-4 min-h-32 flex-1 leading-relaxed whitespace-pre-wrap ${big ? 'text-3xl' : 'text-lg'}`}
       >
         {status === 'idle' && <span className="opacity-50">Waiting for a sentence…</span>}
+
+        {status === 'loading' && (
+          <div>
+            <div className="mb-2 text-base">
+              Loading {model.year} brain… {progress}%
+            </div>
+            <div className="h-3 overflow-hidden rounded-full bg-black/10">
+              <div
+                className="h-full rounded-full bg-current transition-all"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
