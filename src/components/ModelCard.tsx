@@ -38,6 +38,8 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
             </div>
           </div>
         )}
+
+        {status === 'ready' && <span className="opacity-50">Ready!</span>}
       </div>
     </div>
   )
