@@ -40,6 +40,13 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
         )}
 
         {status === 'ready' && <span className="opacity-50">Ready!</span>}
+
+        {(busy || status === 'done') && (
+          <p>
+            <span className="opacity-50">{prompt}</span>
+            <span className="font-medium">{output}</span>
+          </p>
+        )}
       </div>
     </div>
   )
