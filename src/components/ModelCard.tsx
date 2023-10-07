@@ -45,6 +45,7 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
           <p>
             <span className="opacity-50">{prompt}</span>
             <span className="font-medium">{output}</span>
+            {busy && <span className="animate-pulse">▌</span>}
           </p>
         )}
       </div>
