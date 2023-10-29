@@ -11,6 +11,8 @@ interface Props {
 // Turn a technical error into something a student can understand.
 function friendlyError(error: string | null): string {
   const e = (error ?? '').toLowerCase()
+  if (/fetch|network|load failed|404|http/.test(e))
+    return 'Could not download this model. Check the internet connection and try again.'
   return 'This model could not run on this device.'
 }
 
