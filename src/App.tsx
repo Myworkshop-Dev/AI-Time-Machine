@@ -3,6 +3,8 @@ import { DEFAULT_SETTINGS, MODELS } from './models'
 import { useModels } from './hooks/useModel'
 import ModelCard from './components/ModelCard'
 
+const headerBtn =
+  'rounded-lg bg-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/30 disabled:opacity-50'
 
 export default function App() {
   const [input, setInput] = useState('')
@@ -21,6 +23,11 @@ export default function App() {
     <div className="min-h-screen bg-sky-50 text-slate-900">
       <header className="flex flex-wrap items-center justify-between gap-2 bg-indigo-600 px-4 py-4 text-white sm:px-6">
         <h1 className={`font-black ${presenting ? 'text-4xl' : 'text-2xl'}`}>🕰️ AI Time Machine</h1>
+        <div className="flex flex-wrap gap-2">
+              <button onClick={loadAll} disabled={busy} className={headerBtn}>
+                Load all models
+              </button>
+        </div>
       </header>
 
       <main className={`mx-auto p-4 sm:p-6 ${presenting ? '' : 'max-w-7xl'}`}>
