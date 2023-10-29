@@ -8,6 +8,12 @@ interface Props {
   big?: boolean // presentation mode: huge text for the projector
 }
 
+// Turn a technical error into something a student can understand.
+function friendlyError(error: string | null): string {
+  const e = (error ?? '').toLowerCase()
+  return 'This model could not run on this device.'
+}
+
 export default function ModelCard({ model, state, prompt, big }: Props) {
   const { status, progress, output, ms, device, error } = state
   const busy = status === 'generating'
