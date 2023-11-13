@@ -13,6 +13,8 @@ function friendlyError(error: string | null): string {
   const e = (error ?? '').toLowerCase()
   if (/fetch|network|load failed|404|http/.test(e))
     return 'Could not download this model. Check the internet connection and try again.'
+  if (/memory|alloc|oom|out of bounds|too large/.test(e))
+    return 'This device does not have enough memory for this model. Try closing other tabs.'
   return 'This model could not run on this device.'
 }
 
