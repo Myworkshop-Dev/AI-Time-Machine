@@ -58,6 +58,16 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
             {busy && <span className="animate-pulse">▌</span>}
           </p>
         )}
+
+        {status === 'error' && (
+          <div className="rounded-lg bg-red-100 p-3 text-base text-red-800">
+            😵 {friendlyError(error)}
+            <details className="mt-1 text-xs opacity-70">
+              <summary className="cursor-pointer">Technical details</summary>
+              <span className="break-words">{error}</span>
+            </details>
+          </div>
+        )}
       </div>
     </div>
   )
