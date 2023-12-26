@@ -33,4 +33,10 @@ export const MODELS: ModelInfo[] = [
   },
 ]
 
+export const PRESETS = [
+  'The capital of France is',
+  'Once upon a time, a robot',
+  'The best way to learn something new is',
+]
+
 export const DEFAULT_SETTINGS = { maxNewTokens: 40, temperature: 0.7 }
