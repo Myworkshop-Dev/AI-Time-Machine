@@ -69,6 +69,14 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
           </div>
         )}
       </div>
+
+
+      <div className="mt-3 flex items-center justify-between text-sm">
+        <span className="opacity-70">
+          {ms !== null && <>⏱ {(ms / 1000).toFixed(1)}s</>}
+          {device && <span className="ml-2">({device})</span>}
+        </span>
+      </div>
     </div>
   )
 }
