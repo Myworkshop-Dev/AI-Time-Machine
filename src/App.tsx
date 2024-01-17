@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { DEFAULT_SETTINGS, MODELS } from './models'
 import { useModels } from './hooks/useModel'
 import ModelCard from './components/ModelCard'
+import PresetChips from './components/PresetChips'
 
 const headerBtn =
   'rounded-lg bg-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/30 disabled:opacity-50'
@@ -52,6 +53,13 @@ export default function App() {
             Go back in time ▶
           </button>
         </form>
+
+        <PresetChips
+          onPick={(p) => {
+            setInput(p)
+            go(p)
+          }}
+        />
 
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
