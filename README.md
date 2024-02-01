@@ -23,3 +23,13 @@ npm run build
 npm run preview
 ```
 
+## How it works
+
+- Each model runs in its own Web Worker (`src/worker.ts`), so the page never
+  freezes while a model is thinking.
+- Models are downloaded from the Hugging Face Hub with transformers.js and
+  cached by the browser. The first load is slow, later loads are fast.
+- The `useModels` hook (`src/hooks/useModel.ts`) keeps the state of every
+  model and runs them one after another to save memory.
+- Tokens are streamed to the card as they are generated.
+
