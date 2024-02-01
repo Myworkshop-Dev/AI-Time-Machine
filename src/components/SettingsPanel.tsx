@@ -23,6 +23,18 @@ export default function SettingsPanel({ settings, onChange }: Props) {
           className="w-full accent-indigo-600"
         />
       </label>
+      <label className="block">
+        <div className="font-semibold">Creativity (temperature): {settings.temperature.toFixed(1)}</div>
+        <input
+          type="range"
+          min={0}
+          max={1.5}
+          step={0.1}
+          value={settings.temperature}
+          onChange={(e) => onChange({ ...settings, temperature: Number(e.target.value) })}
+          className="w-full accent-indigo-600"
+        />
+      </label>
     </div>
   )
 }
