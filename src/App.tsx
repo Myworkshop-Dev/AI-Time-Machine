@@ -3,6 +3,7 @@ import { DEFAULT_SETTINGS, MODELS } from './models'
 import { useModels } from './hooks/useModel'
 import ModelCard from './components/ModelCard'
 import PresetChips from './components/PresetChips'
+import SettingsPanel from './components/SettingsPanel'
 
 const headerBtn =
   'rounded-lg bg-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/30 disabled:opacity-50'
@@ -11,6 +12,7 @@ export default function App() {
   const [input, setInput] = useState('')
   const [sentPrompt, setSentPrompt] = useState('')
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
+  const [showSettings, setShowSettings] = useState(false)
   const { states, busy, loadAll, generateAll } = useModels(MODELS)
 
   const go = (text = input) => {
@@ -27,6 +29,9 @@ export default function App() {
         <div className="flex flex-wrap gap-2">
               <button onClick={loadAll} disabled={busy} className={headerBtn}>
                 Load all models
+              </button>
+              <button onClick={() => setShowSettings((v) => !v)} className={headerBtn}>
+                ⚙ Settings
               </button>
         </div>
       </header>
@@ -61,6 +66,7 @@ export default function App() {
           }}
         />
 
+        {showSettings && !presenting && <SettingsPanel settings={settings} onChange={setSettings} />}
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {MODELS.map((m) => (
