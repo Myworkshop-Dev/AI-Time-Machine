@@ -37,6 +37,8 @@ export const PRESETS = [
   'The capital of France is',
   'Once upon a time, a robot',
   'The best way to learn something new is',
+  '2 + 2 =',
+  'Water boils at',
 ]
 
 export const DEFAULT_SETTINGS = { maxNewTokens: 40, temperature: 0.7 }
