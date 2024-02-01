@@ -22,6 +22,7 @@ export default function SettingsPanel({ settings, onChange }: Props) {
           onChange={(e) => onChange({ ...settings, maxNewTokens: Number(e.target.value) })}
           className="w-full accent-indigo-600"
         />
+        <div className="text-sm opacity-60">How many word-pieces each AI writes.</div>
       </label>
       <label className="block">
         <div className="font-semibold">Creativity (temperature): {settings.temperature.toFixed(1)}</div>
@@ -34,6 +35,7 @@ export default function SettingsPanel({ settings, onChange }: Props) {
           onChange={(e) => onChange({ ...settings, temperature: Number(e.target.value) })}
           className="w-full accent-indigo-600"
         />
+        <div className="text-sm opacity-60">0 = always the safest word. Higher = more surprising.</div>
       </label>
     </div>
   )
