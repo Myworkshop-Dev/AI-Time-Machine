@@ -42,3 +42,10 @@ export const PRESETS = [
 ]
 
 export const DEFAULT_SETTINGS = { maxNewTokens: 40, temperature: 0.7 }
+
+// Short history facts for the timeline strip under the cards.
+export const HISTORY = [
+  { year: '2017', text: 'Google paper "Attention Is All You Need" introduces the Transformer.' },
+  { year: '2018', text: 'OpenAI GPT-1 and Google BERT.' },
+  { year: '2019', text: 'GPT-2 (OpenAI first held back the biggest version, calling it too risky).' },
+]
