@@ -48,4 +48,6 @@ export const HISTORY = [
   { year: '2017', text: 'Google paper "Attention Is All You Need" introduces the Transformer.' },
   { year: '2018', text: 'OpenAI GPT-1 and Google BERT.' },
   { year: '2019', text: 'GPT-2 (OpenAI first held back the biggest version, calling it too risky).' },
+  { year: '2020', text: 'GPT-3 (175 billion parameters).' },
+  { year: 'Nov 2022', text: 'ChatGPT launches.' },
 ]
