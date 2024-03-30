@@ -4,6 +4,7 @@ import { useModels } from './hooks/useModel'
 import ModelCard from './components/ModelCard'
 import PresetChips from './components/PresetChips'
 import SettingsPanel from './components/SettingsPanel'
+import Timeline from './components/Timeline'
 
 const headerBtn =
   'rounded-lg bg-white/20 px-3 py-2 text-sm font-semibold hover:bg-white/30 disabled:opacity-50'
@@ -73,6 +74,8 @@ export default function App() {
             <ModelCard key={m.id} model={m} state={states[m.id]} prompt={sentPrompt} big={presenting} />
           ))}
         </div>
+
+        <Timeline big={presenting} />
       </main>
     </div>
   )
