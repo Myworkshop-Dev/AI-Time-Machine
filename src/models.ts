@@ -1,3 +1,5 @@
+// Single source of truth for the model list.
+// To add a model: add one entry here. Nothing else needs to change.
 
 export interface ModelInfo {
   id: string // short unique key
