@@ -52,4 +52,5 @@ export const HISTORY = [
   { year: '2019', text: 'GPT-2 (OpenAI first held back the biggest version, calling it too risky).' },
   { year: '2020', text: 'GPT-3 (175 billion parameters).' },
   { year: 'Nov 2022', text: 'ChatGPT launches.' },
+  { year: '2023', text: 'GPT-4, Meta Llama, open models grow.' },
 ]
