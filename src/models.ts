@@ -10,6 +10,7 @@ export interface ModelInfo {
   hfId: string // Hugging Face model ID (must have ONNX weights)
   dtype: 'q4' | 'q8' | 'fp32' | 'fp16' | 'q4f16'
   color: string // Tailwind classes for the era color
+  funFact?: string // shown when the 💡 button is clicked
 }
 
 export const MODELS: ModelInfo[] = [
@@ -22,6 +23,7 @@ export const MODELS: ModelInfo[] = [
     hfId: 'Xenova/gpt2',
     dtype: 'q4',
     color: 'bg-stone-100 border-stone-400 text-stone-800',
+    funFact: 'GPT-2 learned to write by reading 8 million web pages. Its makers first held back the biggest version because they worried it was too good at writing fake text.',
   },
   {
     id: 'opt',
