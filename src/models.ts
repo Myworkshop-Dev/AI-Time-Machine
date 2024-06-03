@@ -34,6 +34,7 @@ export const MODELS: ModelInfo[] = [
     hfId: 'Xenova/opt-125m',
     dtype: 'q4',
     color: 'bg-amber-100 border-amber-400 text-amber-900',
+    funFact: 'OPT stands for "Open Pre-trained Transformer". Meta shared it freely so scientists everywhere could study how these models work.',
   },
 ]
 
