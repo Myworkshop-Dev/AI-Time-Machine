@@ -33,3 +33,10 @@ npm run preview
   model and runs them one after another to save memory.
 - Tokens are streamed to the card as they are generated.
 
+## Adding a model
+
+All models live in `src/models.ts`. Add one entry to the `MODELS` array and
+the app picks it up. The model must have ONNX weights on the Hugging Face Hub.
+
+Preset prompts and the history timeline are in the same file.
+
