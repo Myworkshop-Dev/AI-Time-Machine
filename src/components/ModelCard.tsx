@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ModelInfo } from '../models'
 import type { ModelState } from '../hooks/useModel'
 
@@ -21,6 +22,7 @@ function friendlyError(error: string | null): string {
 export default function ModelCard({ model, state, prompt, big }: Props) {
   const { status, progress, output, ms, device, error } = state
   const busy = status === 'generating'
+  const [showFact, setShowFact] = useState(false)
 
   return (
     <div className={`flex flex-col rounded-2xl border-2 p-5 shadow-sm ${model.color}`}>
@@ -70,12 +72,26 @@ export default function ModelCard({ model, state, prompt, big }: Props) {
         )}
       </div>
 
+      {showFact && model.funFact && (
+        <div className={`mt-3 rounded-lg bg-white/70 p-3 ${big ? 'text-xl' : 'text-base'}`}>
+          💡 {model.funFact}
+        </div>
+      )}
 
       <div className="mt-3 flex items-center justify-between text-sm">
         <span className="opacity-70">
           {ms !== null && <>⏱ {(ms / 1000).toFixed(1)}s</>}
           {device && <span className="ml-2">({device})</span>}
         </span>
+        {model.funFact && (
+          <button
+            type="button"
+            onClick={() => setShowFact((v) => !v)}
+            className="rounded-full bg-white/70 px-3 py-1 font-semibold hover:bg-white"
+          >
+            💡 Fun fact
+          </button>
+        )}
       </div>
     </div>
   )
