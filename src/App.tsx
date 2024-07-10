@@ -15,6 +15,18 @@ export default function App() {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
   const [showSettings, setShowSettings] = useState(false)
   const { states, busy, loadAll, generateAll } = useModels(MODELS)
+  const [presenting, setPresenting] = useState(false)
+
+  const togglePresenting = () => {
+    if (presenting) {
+      setPresenting(false)
+      if (document.fullscreenElement) document.exitFullscreen()
+    } else {
+      setPresenting(true)
+      // Full screen can be refused (e.g. on some phones); big text still works.
+      document.documentElement.requestFullscreen?.().catch(() => {})
+    }
+  }
 
   const go = (text = input) => {
     const prompt = text.trim()
@@ -28,12 +40,19 @@ export default function App() {
       <header className="flex flex-wrap items-center justify-between gap-2 bg-indigo-600 px-4 py-4 text-white sm:px-6">
         <h1 className={`font-black ${presenting ? 'text-4xl' : 'text-2xl'}`}>🕰️ AI Time Machine</h1>
         <div className="flex flex-wrap gap-2">
+          {!presenting && (
+            <>
               <button onClick={loadAll} disabled={busy} className={headerBtn}>
                 Load all models
               </button>
               <button onClick={() => setShowSettings((v) => !v)} className={headerBtn}>
                 ⚙ Settings
               </button>
+            </>
+          )}
+          <button onClick={togglePresenting} className={headerBtn}>
+            {presenting ? '✕ Exit presentation' : '📽 Presentation'}
+          </button>
         </div>
       </header>
 
