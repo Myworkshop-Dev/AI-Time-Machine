@@ -17,6 +17,15 @@ export default function App() {
   const { states, busy, loadAll, generateAll } = useModels(MODELS)
   const [presenting, setPresenting] = useState(false)
 
+  // Leaving full screen (e.g. with Esc) also leaves presentation mode.
+  useEffect(() => {
+    const onChange = () => {
+      if (!document.fullscreenElement) setPresenting(false)
+    }
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
   const togglePresenting = () => {
     if (presenting) {
       setPresenting(false)
