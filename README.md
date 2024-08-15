@@ -40,3 +40,11 @@ the app picks it up. The model must have ONNX weights on the Hugging Face Hub.
 
 Preset prompts and the history timeline are in the same file.
 
+## Presentation mode
+
+Click **Presentation** in the header to go full screen with large text for a
+projector. Press `Esc` to leave.
+
+Tip: click **Load all models** before the lesson starts, so the downloads are
+already cached when the students arrive.
+
