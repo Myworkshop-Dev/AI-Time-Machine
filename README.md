@@ -48,3 +48,8 @@ projector. Press `Esc` to leave.
 Tip: click **Load all models** before the lesson starts, so the downloads are
 already cached when the students arrive.
 
+## Browser support
+
+The app uses WebGPU when the browser supports it and falls back to WASM when
+it does not. WASM works everywhere but is slower.
+
