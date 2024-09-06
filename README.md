@@ -53,3 +53,10 @@ already cached when the students arrive.
 The app uses WebGPU when the browser supports it and falls back to WASM when
 it does not. WASM works everywhere but is slower.
 
+## Troubleshooting
+
+- **A model does not download**: check the internet connection and reload.
+- **Out of memory**: close other tabs, or remove the largest model from
+  `src/models.ts`.
+- **Slow answers**: lower the answer length in the settings panel.
+
