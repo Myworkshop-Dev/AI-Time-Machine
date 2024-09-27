@@ -47,6 +47,17 @@ export const MODELS: ModelInfo[] = [
     color: 'bg-emerald-100 border-emerald-500 text-emerald-900',
     funFact: '"Smol" is internet slang for "small". This model was built to be tiny enough to run on a phone.',
   },
+  {
+    id: 'qwen',
+    year: '2024',
+    name: 'Qwen2.5-0.5B',
+    company: 'Alibaba',
+    size: '500M',
+    hfId: 'onnx-community/Qwen2.5-0.5B-Instruct',
+    dtype: 'q4',
+    color: 'bg-sky-100 border-sky-500 text-sky-900',
+    funFact: 'Qwen is short for "Tongyi Qianwen", which roughly means "truth from a thousand questions". It understands more than 29 languages.',
+  },
 ]
 
 export const PRESETS = [
