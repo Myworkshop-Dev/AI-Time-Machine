@@ -60,3 +60,6 @@ it does not. WASM works everywhere but is slower.
   `src/models.ts`.
 - **Slow answers**: lower the answer length in the settings panel.
 
+## Tech stack
+
+React, TypeScript, Vite, Tailwind CSS and transformers.js.
