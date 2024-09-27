@@ -78,4 +78,5 @@ export const HISTORY = [
   { year: '2020', text: 'GPT-3 (175 billion parameters).' },
   { year: 'Nov 2022', text: 'ChatGPT launches.' },
   { year: '2023', text: 'GPT-4, Meta Llama, open models grow.' },
+  { year: '2024', text: 'Small open models (Qwen2.5, SmolLM2, Llama 3) run on a laptop.' },
 ]
