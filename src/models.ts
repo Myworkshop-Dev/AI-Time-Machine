@@ -36,6 +36,17 @@ export const MODELS: ModelInfo[] = [
     color: 'bg-amber-100 border-amber-400 text-amber-900',
     funFact: 'OPT stands for "Open Pre-trained Transformer". Meta shared it freely so scientists everywhere could study how these models work.',
   },
+  {
+    id: 'smollm2',
+    year: '2024',
+    name: 'SmolLM2-360M',
+    company: 'Hugging Face',
+    size: '360M',
+    hfId: 'HuggingFaceTB/SmolLM2-360M-Instruct',
+    dtype: 'q4',
+    color: 'bg-emerald-100 border-emerald-500 text-emerald-900',
+    funFact: '"Smol" is internet slang for "small". This model was built to be tiny enough to run on a phone.',
+  },
 ]
 
 export const PRESETS = [
